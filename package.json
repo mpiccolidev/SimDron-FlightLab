@@ -1,12 +1,14 @@
 {
   "name": "simdron-flightlab",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node scripts/assemble-model.mjs",
+    "predev": "node scripts/assemble-model.mjs"
   },
   "dependencies": {
     "react": "19.1.0",
