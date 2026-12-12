@@ -1,0 +1,8 @@
+import React,{useEffect,useState} from 'react';
+export default function Diagnostics({device,fields,field}){
+const [raw,S]=useState({id:'No device',axes:[],buttons:[]});
+useEffect(()=>{const t=setInterval(()=>{const g=Array.from(navigator.getGamepads?.()||[]).find(Boolean);S(g?{id:g.id,axes:Array.from(g.axes),buttons:g.buttons.map(b=>b.value)}:{id:'No device',axes:[],buttons:[]})},50);return()=>clearInterval(t)},[]);
+const [tab,T]=useState('Channels');
+const names=['Left Stick X','Left Stick Y','Right Stick X','Right Stick Y','Left Trigger','Right Trigger','D-Pad X','D-Pad Y','Left Shoulder','Right Shoulder','Start','Select','Button Y (North)','Button B (East)','Button A (South)','Button X (West)'];
+return <section className="panel"><h2>Device diagnostics</h2><p>{device} · {raw.id}</p><div className="choice">{['Channels','Reference'].map(t=><button key={t} className={tab===t?'active':''} onClick={()=>T(t)}>{t}</button>)}</div>{tab==='Channels'?<><div className="grid">{raw.axes.map((v,i)=><div key={i}><div className="row"><span>Axis {i}</span><b>{v.toFixed(3)}</b></div><div className="bar"><i style={{width:(v+1)*50+'%',background:'#ffc800'}}/></div></div>)}</div><h2>Buttons</h2><div className="choice">{raw.buttons.map((v,i)=><span key={i} style={{padding:8,border:'1px solid #555',background:v>.5?'#ffc800':'#222',color:v>.5?'#111':'#eee'}}>B{i}: {v.toFixed(2)}</span>)}</div>{raw.id==='No device'&&<p>Connect a controller and press any button.</p>}</>:<><p>SimDron HID reference nomenclature (manual, pages 40–46). Browser indices are device-dependent.</p><div className="grid">{names.map((n,i)=><div className="row" key={n}><span>{String(i+1).padStart(2,'0')}</span><b>{n}</b></div>)}</div></>}</section>
+}
