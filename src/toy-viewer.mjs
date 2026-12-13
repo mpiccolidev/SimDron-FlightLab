@@ -14,3 +14,9 @@ export function visualKeys(held){
 
 // Manual mesh inspection only, not a flight attitude state.
 export function inspectionRotation(degrees){const rad=v=>Number.isFinite(v)?clamp(v,-180,180)*Math.PI/180:0;return {x:rad(degrees?.x),y:rad(degrees?.y),z:rad(degrees?.z)}}
+
+// Standard gamepad as a generic object-inspection input, not a flight-stick mapping.
+export function visualGamepad(active){
+ const axis=i=>{const v=active?.mapping==='standard'?active.axes?.[i]:0;return Number.isFinite(v)&&Math.abs(v)>=.15?clamp(v,-1,1):0};
+ return {x:-axis(0),z:-axis(1),y:-axis(3)};
+}
