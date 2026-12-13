@@ -4,7 +4,7 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 export function moveToyPose(p,input,delta){
  const t=Number.isFinite(delta)?clamp(delta,0,.05):0;
  const key=n=>Number.isFinite(n)?clamp(n,-1,1):0;
- return {x:clamp(p.x+key(input.x)*t*2,-3,3),y:clamp(p.y+key(input.y)*t*2,.35,3),z:clamp(p.z+key(input.z)*t*2,-3,3)};
+ return {x:clamp(p.x+key(input.x)*t*2,-12,12),y:clamp(p.y+key(input.y)*t*2,.35,10),z:clamp(p.z+key(input.z)*t*2,-12,12)};
 }
 
 // Axis signs based on the user's visual check of this specific asset.
@@ -18,7 +18,7 @@ export function inspectionRotation(degrees){const rad=v=>Number.isFinite(v)?clam
 // Standard gamepad as a generic object-inspection input, not a flight-stick mapping.
 export function visualGamepad(active){
  const axis=i=>{const v=active?.mapping==='standard'?active.axes?.[i]:0;return Number.isFinite(v)&&Math.abs(v)>=.15?clamp(v,-1,1):0};
- return {x:-axis(0),z:-axis(1),y:-axis(3)};
+ return {x:-axis(2),z:-axis(3),y:-axis(1)};
 }
 
 // Purely decorative mesh animation; does not change the object's scene coordinates.
@@ -27,7 +27,7 @@ export function visualDecoration(pose,input,seconds){
  const t=Number.isFinite(seconds)?seconds:0;
  const airborne=pose.y>.35;
  const clearance=clamp((pose.y-.35)/.2,0,1);
- return {bob:airborne?.018*clearance*Math.sin(t*3):0,x:airborne?-.12*unit(input.z):0,z:airborne?-.12*unit(input.x):0};
+ return {bob:airborne?.018*clearance*Math.sin(t*3):0,x:airborne?.12*unit(input.z):0,z:airborne?-.12*unit(input.x):0};
 }
 
 // Display-only interpolation, unrelated to input, aircraft state or physical parameters.
@@ -36,3 +36,8 @@ export function blendDecoration(current,target,delta){
  const a=1-Math.exp(-12*t);
  return {bob:target.bob,x:current.x+(target.x-current.x)*a,z:current.z+(target.z-current.z)*a};
 }
+
+// Last displayed object coordinates, shared between inspection tabs in this browser session.
+let lastVisualPose=createToyPose();
+export function readVisualPose(){return {...lastVisualPose}}
+export function saveVisualPose(pose){lastVisualPose={x:pose.x,y:pose.y,z:pose.z}}
