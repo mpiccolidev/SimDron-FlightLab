@@ -9,3 +9,6 @@ test('fixed step independent of render frame grouping',()=>{let a=createExperime
 test('reject invalid experiment',()=>{assert.throws(()=>createExperiment({mass:0}));assert.throws(()=>createExperiment({bounce:2}))});
 
 test('floor restitution does not add mechanical energy',()=>{let s=createExperiment({height:2,bounce:.8});for(let i=0;i<3000&&!s.rest;i++){const before=energy(s);s=stepExperiment(s);const after=energy(s);assert.ok(after.kinetic+after.potential<=before.kinetic+before.potential+1e-9)}assert.ok(s.rest)});
+
+for(const physicsHz of [30,60,72,120,144])test('passive free fall and floor contact at '+physicsHz+' Hz',()=>{let s=createExperiment({height:5,physicsHz,bounce:0});for(let i=0;i<physicsHz/2;i++)s=stepExperiment(s);assert.ok(Math.abs(s.time-.5)<1e-10);assert.ok(Math.abs(s.y-(5-.5*GRAVITY*.5**2))<1e-9);while(!s.rest)s=stepExperiment(s);assert.equal(s.y,0);assert.equal(s.v,0);assert.ok(Math.abs(s.firstContact-Math.sqrt(10/GRAVITY))<=1/physicsHz+1e-10)});
+test('reject unsupported passive timestep',()=>assert.throws(()=>createExperiment({physicsHz:0})));
