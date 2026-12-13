@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initialize,createPassiveLab,STEP} from './passive-rapier.mjs';
+await initialize();
+test('passive laboratory reports actual velocity and energy',()=>{const lab=createPassiveLab({mass:2,height:2,bounce:0});try{let s;for(let i=0;i<60;i++)s=lab.step();assert.ok(Math.abs(s.time-.5)<1e-10);assert.ok(Math.abs(s.y-(2-9.81*.125))<.05);assert.ok(Math.abs(s.v+4.905)<.05);assert.ok(Math.abs(s.kinetic-.5*2*s.v*s.v)<1e-9);assert.equal(s.contacts,0)}finally{lab.dispose()}});
+test('floor events and rest are measured by solver',()=>{const lab=createPassiveLab({bounce:0});try{let s;for(let i=0;i<720;i++)s=lab.step();assert.ok(s.firstContact>.5&&s.firstContact<.8);assert.ok(s.contacts>=1);assert.ok(Math.abs(s.y)<.04);assert.ok(Math.abs(s.v)<.08)}finally{lab.dispose()}});
+test('parameters and disposal are guarded',()=>{assert.throws(()=>createPassiveLab({mass:0}),RangeError);const lab=createPassiveLab();lab.dispose();lab.dispose();assert.throws(()=>lab.read())});

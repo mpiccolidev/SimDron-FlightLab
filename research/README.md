@@ -22,3 +22,6 @@ Keep renderers and diagnostic panels read-only consumers of measured data. Prese
 - https://rapier.rs/docs/user_guides/javascript/determinism/
 - https://pmndrs.github.io/cannon-es/docs/index.html
 - https://docs.unity.cn/Documentation/Manual/fixed-updates.html
+
+## Decision after the first CI run
+Both candidates passed all six baseline checks in run 49169243454. Select Rapier provisionally for passive experiments; this is not a performance ranking. The next step adds a measured passive laboratory with solver contact events and JSON trajectories, comparing two sphere masses and two restitution values. No flight controller, rates/PID response, or production integration is included. Main and UI remain untouched. The report is downloadable as a CI artifact after a successful run.
