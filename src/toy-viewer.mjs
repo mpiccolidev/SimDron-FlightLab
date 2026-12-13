@@ -1,0 +1,8 @@
+// Decorative 3D viewer manipulation. No forces, flight equations, vehicle or hardware control.
+export function createToyPose(){return {x:0,y:.35,z:0}}
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+export function moveToyPose(p,input,delta){
+ const t=Number.isFinite(delta)?clamp(delta,0,.05):0;
+ const key=n=>Number.isFinite(n)?clamp(n,-1,1):0;
+ return {x:clamp(p.x+key(input.x)*t*2,-3,3),y:clamp(p.y+key(input.y)*t*2,.35,3),z:clamp(p.z+key(input.z)*t*2,-3,3)};
+}
