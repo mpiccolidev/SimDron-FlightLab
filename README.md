@@ -1,6 +1,6 @@
-# SimDron FlightLab
+# Punk FPV · FlightLab
 
-v0.1.0 — prototipo de interfaz React/TypeScript. No es un simulador de vuelo ni una controladora real. Datos sintéticos. No contiene código productivo ni configuraciones privadas.
+v0.3.15 — laboratorio experimental de interfaz React/TypeScript, anteriormente llamado SimDron FlightLab. No es todavía un simulador de vuelo ni una controladora real. Contiene herramientas de diagnóstico de entradas reales del navegador, perfiles y experimentos independientes. No contiene código productivo ni configuraciones privadas.
 
 `npm install` y `npm run dev` para ejecutar localmente. `npm run build` para compilar. GitHub Pages mediante Actions.
 
