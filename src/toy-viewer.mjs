@@ -20,3 +20,12 @@ export function visualGamepad(active){
  const axis=i=>{const v=active?.mapping==='standard'?active.axes?.[i]:0;return Number.isFinite(v)&&Math.abs(v)>=.15?clamp(v,-1,1):0};
  return {x:-axis(0),z:-axis(1),y:-axis(3)};
 }
+
+// Purely decorative mesh animation; does not change the object's scene coordinates.
+export function visualDecoration(pose,input,seconds){
+ const unit=v=>Number.isFinite(v)?clamp(v,-1,1):0;
+ const t=Number.isFinite(seconds)?seconds:0;
+ const airborne=pose.y>.35;
+ const clearance=clamp((pose.y-.35)/.2,0,1);
+ return {bob:airborne?.018*clearance*Math.sin(t*3):0,x:airborne?-.12*unit(input.z):0,z:airborne?-.12*unit(input.x):0};
+}
