@@ -6,3 +6,8 @@ export function moveToyPose(p,input,delta){
  const key=n=>Number.isFinite(n)?clamp(n,-1,1):0;
  return {x:clamp(p.x+key(input.x)*t*2,-3,3),y:clamp(p.y+key(input.y)*t*2,.35,3),z:clamp(p.z+key(input.z)*t*2,-3,3)};
 }
+
+// Axis signs based on the user's visual check of this specific asset.
+export function visualKeys(held){
+ return {x:Number(held.has('KeyA'))-Number(held.has('KeyD')),z:Number(held.has('KeyW'))-Number(held.has('KeyS')),y:Number(held.has('KeyE'))-Number(held.has('KeyQ'))};
+}
