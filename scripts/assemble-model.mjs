@@ -18,3 +18,9 @@ const lpHash=createHash('sha256').update(lp).digest('hex');
 if(lp.length!==1266696||lpHash!=='7d2202a1c540bc4e5a5bf4374217443a1bea653312f4f989b86005c37f641e55')throw Error('Low-poly GLB integrity check failed: '+lpHash);
 writeFileSync(new URL('../public/models/drone-fpv-lp-v2.glb',import.meta.url),lp);
 console.log('Verified low-poly FPV:',lp.length,lpHash);
+
+const parallax=Buffer.concat(Array.from({length:5},(_,i)=>readFileSync(new URL('../model-parts/parallax.'+i,import.meta.url))));
+const parallaxHash=createHash('sha256').update(parallax).digest('hex');
+if(parallax.length!==3783380||parallaxHash!=='abf33fbbad69af9096ea6901937e7b1a6fd6ce63742494073ad8e81e9b2ea1c1')throw Error('Parallax integrity check failed: '+parallaxHash);
+writeFileSync(new URL('../public/models/parallax.glb',import.meta.url),parallax);
+console.log('Verified Parallax:',parallax.length,parallaxHash);
