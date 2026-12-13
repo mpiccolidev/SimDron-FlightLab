@@ -29,3 +29,10 @@ export function visualDecoration(pose,input,seconds){
  const clearance=clamp((pose.y-.35)/.2,0,1);
  return {bob:airborne?.018*clearance*Math.sin(t*3):0,x:airborne?-.12*unit(input.z):0,z:airborne?-.12*unit(input.x):0};
 }
+
+// Display-only interpolation, unrelated to input, aircraft state or physical parameters.
+export function blendDecoration(current,target,delta){
+ const t=Number.isFinite(delta)?clamp(delta,0,.1):0;
+ const a=1-Math.exp(-12*t);
+ return {bob:target.bob,x:current.x+(target.x-current.x)*a,z:current.z+(target.z-current.z)*a};
+}
