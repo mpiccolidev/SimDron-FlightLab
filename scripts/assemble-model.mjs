@@ -12,3 +12,9 @@ const envHash=createHash('sha256').update(env).digest('hex');
 if(env.length!==4066060||envHash!=='b45c8c2cb979e55e3d24d48713a6519a2f1b91a968df28e81db2d1522139804d')throw Error('Environment integrity check failed: '+envHash);
 writeFileSync(new URL('../public/models/environment-v3.glb',import.meta.url),env);
 console.log('Verified official environment:',env.length,envHash);
+
+const lp=Buffer.concat(Array.from({length:2},(_,i)=>readFileSync(new URL('../model-parts/lp.'+i,import.meta.url))));
+const lpHash=createHash('sha256').update(lp).digest('hex');
+if(lp.length!==1266696||lpHash!=='7d2202a1c540bc4e5a5bf4374217443a1bea653312f4f989b86005c37f641e55')throw Error('Low-poly GLB integrity check failed: '+lpHash);
+writeFileSync(new URL('../public/models/drone-fpv-lp-v2.glb',import.meta.url),lp);
+console.log('Verified low-poly FPV:',lp.length,lpHash);
