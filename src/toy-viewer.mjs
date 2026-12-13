@@ -11,3 +11,6 @@ export function moveToyPose(p,input,delta){
 export function visualKeys(held){
  return {x:Number(held.has('KeyA'))-Number(held.has('KeyD')),z:Number(held.has('KeyW'))-Number(held.has('KeyS')),y:Number(held.has('KeyE'))-Number(held.has('KeyQ'))};
 }
+
+// Manual mesh inspection only, not a flight attitude state.
+export function inspectionRotation(degrees){const rad=v=>Number.isFinite(v)?clamp(v,-180,180)*Math.PI/180:0;return {x:rad(degrees?.x),y:rad(degrees?.y),z:rad(degrees?.z)}}
