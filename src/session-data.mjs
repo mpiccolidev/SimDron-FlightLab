@@ -23,3 +23,20 @@ export function toCsv(samples){
  const header=['time_ms',...Array.from({length:axes},(_,i)=>'axis_'+i),...Array.from({length:buttons},(_,i)=>'button_'+i)];
  return [header.join(','),...samples.map(x=>[x.t.toFixed(3),...Array.from({length:axes},(_,i)=>x.a[i]??''),...Array.from({length:buttons},(_,i)=>x.b[i]??'')].join(','))].join('\r\n');
 }
+
+export const MAX_SESSIONS=8;
+export function readSessionLibrary(storage){
+ try{
+  const raw=storage.getItem('flightlab-input-library-v2');
+  if(raw!==null){const list=JSON.parse(raw);return Array.isArray(list)?list.filter(x=>typeof x?.id==='string'&&validateSession(x)).slice(0,MAX_SESSIONS):[];}
+  const old=JSON.parse(storage.getItem('flightlab-input-session-v1')||'null');
+  return validateSession(old)?[{...old,id:'legacy-v1',name:'Original recording'}]:[];
+ }catch{return []}
+}
+export function appendSession(list,session,id,name){
+ if(!validateSession(session)||typeof id!=='string'||!id||list.some(x=>x.id===id)||list.length>=MAX_SESSIONS)return null;
+ return [...list,{...session,id,name:String(name||'Recording').slice(0,80)}];
+}
+export function writeSessionLibrary(storage,list){
+ try{storage.setItem('flightlab-input-library-v2',JSON.stringify(list));return true}catch{return false}
+}
