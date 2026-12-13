@@ -1,6 +1,9 @@
+import {validProfileContext} from './profile-context.mjs';
 export const MAX_SAMPLES=6000;
 export function validateSession(s){
  if(!s||typeof s.device!=='string'||s.device.length>512||!Array.isArray(s.samples)||s.samples.length<1||s.samples.length>MAX_SAMPLES)return false;
+ if(s.profileContext!==undefined&&!validProfileContext(s.profileContext))return false;
+ if(s.profileChanged!==undefined&&(typeof s.profileChanged!=='boolean'||s.profileContext===undefined))return false;
  let last=-1;
  for(const x of s.samples){
   if(!x||!Number.isFinite(x.t)||x.t<0||x.t<last||!Array.isArray(x.a)||!Array.isArray(x.b)||x.a.length>128||x.b.length>256||!x.a.every(v=>Number.isFinite(v)&&v>=-1&&v<=1)||!x.b.every(v=>Number.isFinite(v)&&v>=0&&v<=1))return false;
