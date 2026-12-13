@@ -1,0 +1,25 @@
+export const MAX_SAMPLES=6000;
+export function validateSession(s){
+ if(!s||typeof s.device!=='string'||!Array.isArray(s.samples)||s.samples.length<1||s.samples.length>MAX_SAMPLES)return false;
+ let last=-1;
+ for(const x of s.samples){
+  if(!x||!Number.isFinite(x.t)||x.t<0||x.t<last||!Array.isArray(x.a)||!Array.isArray(x.b)||x.a.length>128||x.b.length>256||!x.a.every(v=>Number.isFinite(v)&&v>=-1&&v<=1)||!x.b.every(v=>Number.isFinite(v)&&v>=0&&v<=1))return false;
+  last=x.t;
+ }
+ return true;
+}
+export function sampleIndex(samples,t){
+ if(!samples.length)return -1;
+ let lo=0,hi=samples.length-1;
+ while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(samples[mid].t<=t)lo=mid;else hi=mid-1;}
+ return lo;
+}
+export function sessionStats(samples){
+ const end=samples.at(-1)?.t||0,start=samples[0]?.t||0;
+ return {count:samples.length,duration:end,frequency:end>start?(samples.length-1)*1000/(end-start):null,axes:samples.reduce((n,x)=>Math.max(n,x.a.length),0),buttons:samples.reduce((n,x)=>Math.max(n,x.b.length),0)};
+}
+export function toCsv(samples){
+ const {axes,buttons}=sessionStats(samples);
+ const header=['time_ms',...Array.from({length:axes},(_,i)=>'axis_'+i),...Array.from({length:buttons},(_,i)=>'button_'+i)];
+ return [header.join(','),...samples.map(x=>[x.t.toFixed(3),...Array.from({length:axes},(_,i)=>x.a[i]??''),...Array.from({length:buttons},(_,i)=>x.b[i]??'')].join(','))].join('\r\n');
+}
