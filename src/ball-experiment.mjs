@@ -8,7 +8,7 @@ export function createExperiment({height=2,mass=1,bounce=.5}={}){
 export function stepExperiment(s){
  if(s.rest)return s;
  let y=s.y+s.v*STEP-.5*GRAVITY*STEP*STEP,v=s.v-GRAVITY*STEP,contacts=s.contacts,firstContact=s.firstContact,rest=false;
- if(y<=0){y=0;contacts++;firstContact??=s.time+STEP;v=-v*s.bounce;if(v<.15){v=0;rest=true}}
+ if(y<=0){y=0;contacts++;firstContact??=s.time+STEP;v=Math.sqrt(s.v*s.v+2*GRAVITY*s.y)*s.bounce;if(v<.15){v=0;rest=true}}
  return {...s,y,v,contacts,firstContact,rest,time:s.time+STEP};
 }
 export function energy(s){return {potential:s.mass*GRAVITY*s.y,kinetic:.5*s.mass*s.v*s.v}}
