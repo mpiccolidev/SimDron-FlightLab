@@ -7,3 +7,5 @@ test('floor stops non-bouncing ball without penetration',()=>{let s=createExperi
 test('bouncing ball ultimately rests and never passes floor',()=>{let s=createExperiment({bounce:.8});for(let i=0;i<3000;i++){s=stepExperiment(s);assert.ok(s.y>=0)}assert.ok(s.rest);assert.ok(s.contacts>1)});
 test('fixed step independent of render frame grouping',()=>{let a=createExperiment({height:5}),b=createExperiment({height:5}),x=0,y=0;for(let i=0;i<30;i++){let r=advanceExperiment(a,x,1/60);a=r.state;x=r.accumulator}for(let i=0;i<15;i++){let r=advanceExperiment(b,y,1/30);b=r.state;y=r.accumulator}assert.deepEqual(a,b)});
 test('reject invalid experiment',()=>{assert.throws(()=>createExperiment({mass:0}));assert.throws(()=>createExperiment({bounce:2}))});
+
+test('floor restitution does not add mechanical energy',()=>{let s=createExperiment({height:2,bounce:.8});for(let i=0;i<3000&&!s.rest;i++){const before=energy(s);s=stepExperiment(s);const after=energy(s);assert.ok(after.kinetic+after.potential<=before.kinetic+before.potential+1e-9)}assert.ok(s.rest)});
