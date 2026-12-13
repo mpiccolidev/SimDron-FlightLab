@@ -7,3 +7,9 @@ test('reject invalid values and unsorted timestamps',()=>{for(const s of [null,{
 test('replay index',()=>{assert.equal(sampleIndex(samples,0),0);assert.equal(sampleIndex(samples,125),1);assert.equal(sampleIndex(samples,150),2);assert.equal(sampleIndex(samples,999),2);assert.equal(sampleIndex([],0),-1)});
 test('observed cadence',()=>assert.deepEqual(sessionStats(samples),{count:3,duration:150,frequency:20,axes:2,buttons:1}));
 test('CSV all channels',()=>assert.equal(toCsv(samples),'time_ms,axis_0,axis_1,button_0\r\n50.000,-1,0,0\r\n100.000,0,1,1\r\n150.000,1,0,0'));
+
+import {readSessionLibrary,appendSession,writeSessionLibrary,MAX_SESSIONS} from '../src/session-data.mjs';
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+test('legacy session remains accessible, empty new library does not resurrect deleted session',()=>{const st=storage();st.setItem('flightlab-input-session-v1',JSON.stringify({device:'USB',samples}));assert.equal(readSessionLibrary(st)[0].id,'legacy-v1');assert.equal(writeSessionLibrary(st,[]),true);assert.deepEqual(readSessionLibrary(st),[])});
+test('append preserves existing raw sessions and rejects duplicate ids or overflow',()=>{let list=[];for(let i=0;i<MAX_SESSIONS;i++)list=appendSession(list,{device:'USB',samples},String(i),'Test');assert.equal(list.length,MAX_SESSIONS);assert.equal(appendSession(list,{device:'USB',samples},'extra','Test'),null);assert.equal(appendSession(list.slice(0,1),{device:'USB',samples},'0','Test'),null)});
+test('quota error is explicit and does not overwrite storage',()=>assert.equal(writeSessionLibrary({setItem(){throw Error('quota')}},[]),false));
