@@ -1,0 +1,24 @@
+# Rigid-body engine evaluation
+
+Scope: generic passive sphere/floor experiments; no aircraft controller, propulsion or Unity code port. Existing application and production UI remain unchanged.
+
+Baseline: FlightLab 0.3.14 (1d679b5). React and Three.js are already separate from the standalone ball experiment. Raw HID comes from SharedInput, with profile metadata in Blackbox. Spatial Reference currently displays an illustrative trajectory; Real Environment displays a static model.
+
+## Candidates
+- Rapier: Rust/WASM, compatibility package with embedded WASM; asynchronous initialization. Supports rigid-body worlds and configurable fixed timestep.
+- Cannon-es: JavaScript implementation, fixed stepping and simpler package integration.
+- Unity PhysX: native reference, not a browser dependency; Unity recommends FixedUpdate for rigid-body work.
+- Three.js: renderer, not a solver.
+
+## Evaluation
+Pin package versions for this experiment (not a claim of latest versions). Run npm run test:physics-research. Six checks cover passive falling sphere accuracy, resting floor contact and same-process repeatability for each engine. Tests do not prove cross-platform determinism or browser performance. Compare browser initialization cost, memory and frame timing separately before adopting a dependency.
+
+## Integration boundary
+Keep renderers and diagnostic panels read-only consumers of measured data. Preserve existing raw recordings and profile metadata. Experiments must identify their source and units; absent data stays absent. The existing Physics Lab is unchanged; no experimental code runs in the public UI. Main remains on the prior release until results are reviewed.
+
+## References
+- https://rapier.rs/docs/user_guides/javascript/getting_started_js/
+- https://rapier.rs/docs/user_guides/javascript/integration_parameters/
+- https://rapier.rs/docs/user_guides/javascript/determinism/
+- https://pmndrs.github.io/cannon-es/docs/index.html
+- https://docs.unity.cn/Documentation/Manual/fixed-updates.html
