@@ -25,3 +25,6 @@ Keep renderers and diagnostic panels read-only consumers of measured data. Prese
 
 ## Decision after the first CI run
 Both candidates passed all six baseline checks in run 49169243454. Select Rapier provisionally for passive experiments; this is not a performance ranking. The next step adds a measured passive laboratory with solver contact events and JSON trajectories, comparing two sphere masses and two restitution values. No flight controller, rates/PID response, or production integration is included. Main and UI remain untouched. The report is downloadable as a CI artifact after a successful run.
+
+## Presentation cadence experiment
+Compare physics frequencies 30/60/72/120/144 Hz and synthetic nominal presentation rates 30/60/72/90/120 FPS under constant, variable and temporary 30 FPS schedules. All 75 cases use the same passive sphere and elapsed time. Run `npm run report:cadence` or select one case using `npm run report:cadence -- 72 72 drop`. Report includes synthetic frame duration, steps executed and elapsed physics time. It does not measure GPU, CPU load, actual browser FPS, Unity performance, or aircraft response. No UI or production simulation changes.
