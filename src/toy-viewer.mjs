@@ -4,7 +4,7 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 export function moveToyPose(p,input,delta){
  const t=Number.isFinite(delta)?clamp(delta,0,.05):0;
  const key=n=>Number.isFinite(n)?clamp(n,-1,1):0;
- return {x:clamp(p.x+key(input.x)*t*2,-12,12),y:clamp(p.y+key(input.y)*t*2,.35,10),z:clamp(p.z+key(input.z)*t*2,-12,12)};
+ return {x:clamp(p.x+key(input.x)*t*2,-25,25),y:clamp(p.y+key(input.y)*t*2,.35,15),z:clamp(p.z+key(input.z)*t*2,-25,25)};
 }
 
 // Axis signs based on the user's visual check of this specific asset.
@@ -41,3 +41,13 @@ export function blendDecoration(current,target,delta){
 let lastVisualPose=createToyPose();
 export function readVisualPose(){return {...lastVisualPose}}
 export function saveVisualPose(pose){lastVisualPose={x:pose.x,y:pose.y,z:pose.z}}
+
+// Independent display controls for the object inspector. No flight-control coupling.
+export function inspectPad(active){
+ const axis=i=>{const n=active?.mapping==='standard'?active.axes?.[i]:0;return Number.isFinite(n)?clamp(n,-1,1):0};
+ const x=axis(0),y=axis(1);
+ return {turn:Math.abs(x)>=.15?x:0,upperPercent:Math.round(100*Math.max(0,-y))};
+}
+let lastVisualRotation={x:0,y:0,z:0};
+export function readVisualRotation(){return {...lastVisualRotation}}
+export function saveVisualRotation(r){lastVisualRotation={x:r.x,y:r.y,z:r.z}}

@@ -1,6 +1,6 @@
 # Punk FPV · FlightLab
 
-v0.3.24 — laboratorio experimental de interfaz React/TypeScript, anteriormente llamado SimDron FlightLab. No es todavía un simulador de vuelo ni una controladora real. Contiene herramientas de diagnóstico de entradas reales del navegador, perfiles y experimentos independientes. No contiene código productivo ni configuraciones privadas.
+v0.3.25 — laboratorio experimental de interfaz React/TypeScript, anteriormente llamado SimDron FlightLab. No es todavía un simulador de vuelo ni una controladora real. Contiene herramientas de diagnóstico de entradas reales del navegador, perfiles y experimentos independientes. No contiene código productivo ni configuraciones privadas.
 
 `npm install` y `npm run dev` para ejecutar localmente. `npm run build` para compilar. GitHub Pages mediante Actions.
 
@@ -26,3 +26,6 @@ v0.3.23 improves visual presentation with display-only mesh lean interpolation, 
 
 
 v0.3.24 fixes the model inspection camera tracking, expands bounded geometric movement to X/Z ±12 and Y 0.35–10, corrects decorative pitch direction, assigns horizontal translation to the right standard-gamepad stick and height to the left vertical axis. Spatial Reference can show the last displayed model coordinates across tab changes; Filters isolates a raw channel. No yaw stick control, calibrated throttle, vehicle dynamics, or controller filters are implemented.
+
+
+v0.3.25 aligns the visual inspection volume and reference grid with a nominal 50 × 50 × 15 m space, preserves manual orientation when switching tabs, adds independent exterior model rotation via standard gamepad left horizontal axis and an upper-half percentage readout. These are geometric inspection controls only; no dynamics, throttle coupling, controller tuning or background flight simulation.

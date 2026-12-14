@@ -1,6 +1,6 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createToyPose,moveToyPose,visualKeys,inspectionRotation,visualGamepad,visualDecoration,blendDecoration,readVisualPose,saveVisualPose} from '../src/toy-viewer.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {createToyPose,moveToyPose,visualKeys,inspectionRotation,visualGamepad,visualDecoration,blendDecoration,readVisualPose,saveVisualPose,inspectPad,readVisualRotation,saveVisualRotation} from '../src/toy-viewer.mjs';
 test('visual preview is stationary without input',()=>{const p=createToyPose();assert.deepEqual(moveToyPose(p,{},.02),p)});
-test('decorative movement is bounded and resettable',()=>{let p=createToyPose();for(let i=0;i<150;i++)p=moveToyPose(p,{x:1,y:1,z:-1},.05);assert.deepEqual(p,{x:12,y:10,z:-12});assert.deepEqual(createToyPose(),{x:0,y:.35,z:0})});
+test('decorative movement is bounded and resettable',()=>{let p=createToyPose();for(let i=0;i<300;i++)p=moveToyPose(p,{x:1,y:1,z:-1},.05);assert.deepEqual(p,{x:25,y:15,z:-25});assert.deepEqual(createToyPose(),{x:0,y:.35,z:0})});
 test('long frames cannot cause a visual teleport',()=>{assert.deepEqual(moveToyPose(createToyPose(),{x:1},99),{x:.1,y:.35,z:0})});
 
 test('visual keys follow reported model orientation',()=>{for(const [key,expected] of [['KeyW',{x:0,y:0,z:1}],['KeyS',{x:0,y:0,z:-1}],['KeyA',{x:1,y:0,z:0}],['KeyD',{x:-1,y:0,z:0}],['KeyQ',{x:0,y:-1,z:0}],['KeyE',{x:0,y:1,z:0}]])assert.deepEqual(visualKeys(new Set([key])),expected);assert.deepEqual(visualKeys(new Set(['KeyA','KeyD','KeyW','KeyS'])),{x:0,y:0,z:0})});
@@ -19,3 +19,6 @@ test('display-only interpolation settles toward neutral',()=>{let d={bob:0,x:.12
 
 test('reference view reads a copy of the last visual position',()=>{const p={x:2,y:4,z:-3};saveVisualPose(p);const copy=readVisualPose();assert.deepEqual(copy,p);copy.x=8;assert.deepEqual(readVisualPose(),p);saveVisualPose(createToyPose())});
 test('positive local X mesh rotation lowers a +Z nose',()=>{const d=visualDecoration({x:0,y:1,z:0},{z:1},0);assert.ok(d.x>0);assert.ok(visualDecoration({x:0,y:1,z:0},{z:-1},0).x<0)});
+
+test('upper half of standard stick display starts at zero and ends at 100',()=>{for(const [v,p] of [[0,0],[-.5,50],[-1,100],[1,0]])assert.equal(inspectPad({mapping:'standard',axes:[0,v]}).upperPercent,p);assert.equal(inspectPad(null).upperPercent,0)});
+test('manual orientation snapshot survives view changes',()=>{saveVisualRotation({x:5,y:40,z:2});assert.deepEqual(readVisualRotation(),{x:5,y:40,z:2});saveVisualRotation({x:0,y:0,z:0})});
