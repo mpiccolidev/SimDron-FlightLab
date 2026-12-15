@@ -59,3 +59,5 @@ body,.workstation{background:var(--base);color:var(--ink)}
 .mode-reference .model-canvas{min-height:180px}.mode-reference .tools{margin:6px 0}.mode-reference>div{min-width:0}
 
 .mode-reference .choice{justify-content:flex-start}.mode-reference .tools select{max-width:85px}
+
+.battery-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}.battery-columns>div{min-width:0}@media(max-width:900px){.battery-columns{grid-template-columns:1fr}}
