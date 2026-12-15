@@ -57,3 +57,5 @@ body,.workstation{background:var(--base);color:var(--ink)}
 @media(max-width:900px){.rates-columns,.mode-reference{grid-template-columns:1fr}}
 
 .mode-reference .model-canvas{min-height:180px}.mode-reference .tools{margin:6px 0}.mode-reference>div{min-width:0}
+
+.mode-reference .choice{justify-content:flex-start}.mode-reference .tools select{max-width:85px}
