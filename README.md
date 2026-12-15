@@ -1,6 +1,6 @@
 # Punk FPV · FlightLab
 
-v0.3.26 — laboratorio experimental de interfaz React/TypeScript, anteriormente llamado SimDron FlightLab. No es todavía un simulador de vuelo ni una controladora real. Contiene herramientas de diagnóstico de entradas reales del navegador, perfiles y experimentos independientes. No contiene código productivo ni configuraciones privadas.
+v0.3.27 — laboratorio experimental de interfaz React/TypeScript, anteriormente llamado SimDron FlightLab. No es todavía un simulador de vuelo ni una controladora real. Contiene herramientas de diagnóstico de entradas reales del navegador, perfiles y experimentos independientes. No contiene código productivo ni configuraciones privadas.
 
 `npm install` y `npm run dev` para ejecutar localmente. `npm run build` para compilar. GitHub Pages mediante Actions.
 
@@ -32,3 +32,6 @@ v0.3.25 aligns the visual inspection volume and reference grid with a nominal 50
 
 
 v0.3.26 introduces local light/dark workstation themes, flatter panels, a corrected Rates two-column layout and a static mode terminology reference. No solver or control behavior changes.
+
+
+v0.3.27 replaces the static Modes diagram with an independent orbitable 3D asset already used by Real Environment, with mode terminology and scene axes. No flight behavior or input mapping changes.
